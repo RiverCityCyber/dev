@@ -757,6 +757,11 @@ kbd {
     0 0 40px var(--button-color);
 }
 
+.boost-button:disabled {
+  opacity: 0.5;
+  cursor: wait;
+}
+
 .boost-button:hover::before {
   background: var(--button-color);
   box-shadow:

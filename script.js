@@ -98,4 +98,68 @@ if (modelViewer) {
   modelViewer.addEventListener('pointerdown', stopAutoRotate, { once: true });
   modelViewer.addEventListener('wheel', stopAutoRotate, { once: true });
 }
+
+/* Open/close button for the O.D.A.S.H.I. front panel. The model's animation is
+   one full turn of the motor crank: the first half opens the panel and the
+   second half closes it. */
+const panelToggle = document.getElementById('panel-toggle');
+
+if (modelViewer && panelToggle) {
+  let isOpen = false;
+  let isMoving = false;
+
+  const setUpPanel = () => {
+    modelViewer.play();
+    modelViewer.pause();
+    modelViewer.currentTime = 0;
+    panelToggle.disabled = false;
+  };
+
+  const finishMove = (opened) => {
+    isOpen = opened;
+    isMoving = false;
+    // The end of the turn is the same pose as the start.
+    modelViewer.currentTime = opened ? modelViewer.duration / 2 : 0;
+    panelToggle.textContent = opened ? 'Close Screen' : 'Open Screen';
+  };
+
+  panelToggle.addEventListener('click', () => {
+    if (isMoving) return;
+
+    // Nobody has moved the camera yet, so face the front of the enclosure.
+    if (modelViewer.hasAttribute('auto-rotate')) {
+      modelViewer.removeAttribute('auto-rotate');
+      modelViewer.resetTurntableRotation(0);
+    }
+
+    const opening = !isOpen;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      finishMove(opening);
+      return;
+    }
+
+    isMoving = true;
+    panelToggle.textContent = opening ? 'Opening…' : 'Closing…';
+    const half = modelViewer.duration / 2;
+    const from = opening ? 0 : half;
+    const startedAt = performance.now();
+
+    const step = (now) => {
+      const elapsed = Math.max(0, (now - startedAt) / 1000);
+      if (elapsed >= half) {
+        finishMove(opening);
+        return;
+      }
+      modelViewer.currentTime = from + elapsed;
+      requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  });
+
+  if (modelViewer.loaded) {
+    setUpPanel();
+  } else {
+    modelViewer.addEventListener('load', setUpPanel, { once: true });
+  }
+}
 /* end 3D model viewer */

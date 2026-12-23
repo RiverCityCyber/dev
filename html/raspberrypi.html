@@ -106,25 +106,35 @@
         <div class="console">
           <h2>Assembly Preview</h2>
           <p class="subtitle">
-            Raspberry Pi 5 + Waveshare Touchscreen — drag to rotate, scroll to
-            zoom
+            Raspberry Pi 5, CarPiHAT PRO 5 and Newhaven touchscreen in the v2
+            enclosure &mdash; drag to rotate, scroll to zoom
           </p>
           <model-viewer
-            src="../images/pacura_v3.glb"
+            src="../images/odashi_enclosure_v2.glb"
             environment-image="neutral"
-            alt="3D model of Raspberry Pi 5 and Waveshare touchscreen assembly"
+            alt="3D model of the O.D.A.S.H.I. enclosure: a 7-inch touchscreen on a motorized, top-hinged front panel, with the Raspberry Pi 5 stack behind it"
             loading="lazy"
             camera-controls
             auto-rotate
             auto-rotate-delay="1000"
             rotation-per-second="20deg"
             shadow-intensity="1"
-            exposure="0.9"
+            exposure="1"
             camera-orbit="25deg 75deg auto"
+            camera-target="0m 0m 0.05m"
+            interaction-prompt="none"
             min-camera-orbit="auto auto 5%"
             max-camera-orbit="auto auto 200%"
           >
           </model-viewer>
+          <button
+            id="panel-toggle"
+            class="boost-button"
+            type="button"
+            disabled
+          >
+            Open Screen
+          </button>
         </div>
 
         <section class="data-card">
